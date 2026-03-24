@@ -7,21 +7,9 @@ import zlib from "node:zlib";
 import { promisify } from "node:util";
 
 export default defineConfig({
-  plugins: [
-    WasmGzipPlugin(),
-  ],
+  plugins: [WasmGzipPlugin()],
   html: {
     title: "Rspack Playground",
-    favicon: "./public/favicon-128x128.png",
-    appIcon: {
-      name: "Rspack Playground",
-      icons: [
-        {
-          src: "public/favicon-128x128.png",
-          size: 128,
-        },
-      ],
-    },
   },
   server: {
     headers: {
@@ -59,5 +47,5 @@ function WasmGzipPlugin(): RsbuildPlugin {
         }
       });
     },
-  }
+  };
 }
