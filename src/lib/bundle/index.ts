@@ -5,10 +5,11 @@ import {
   type RspackOptions,
   rspack,
 } from "@rspack/browser";
-import { format } from "@/lib/format";
-import type { BundleResult, SourceFile } from "@/store/bundler";
-import { RSPACK_CONFIG } from "@/store/common";
+import { format } from "./format";
+import type { BundleResult, SourceFile } from "./types";
 import { DependenciesPlugin } from "./dependency";
+
+const RSPACK_CONFIG = "rspack.config.mjs";
 
 async function loadConfig(content: string): Promise<RspackOptions> {
   function requireRspack(name: string) {
