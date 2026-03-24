@@ -1,5 +1,4 @@
 import { defineConfig, RsbuildPlugin } from "@rsbuild/core";
-import { pluginReact } from "@rsbuild/plugin-react";
 import TerserPlugin from "terser-webpack-plugin";
 
 import fs from "node:fs/promises";
@@ -9,7 +8,6 @@ import { promisify } from "node:util";
 
 export default defineConfig({
   plugins: [
-    pluginReact(),
     WasmGzipPlugin(),
   ],
   html: {
