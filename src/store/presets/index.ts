@@ -1,8 +1,5 @@
 import type { SourceFile } from "../bundler";
 import PresetBasicLibrary from "./basic-library";
-import PresetEsmSh from "./esm-sh";
-import PresetModuleFederationApp from "./module-federation-app";
-import PresetReact from "./react";
 
 export interface SourcePreset {
   name: string;
@@ -11,14 +8,8 @@ export interface SourcePreset {
 
 export const presets: SourcePreset[] = [
   PresetBasicLibrary,
-  PresetEsmSh,
-  PresetReact,
-  PresetModuleFederationApp,
 ];
 
 export {
   PresetBasicLibrary,
-  PresetEsmSh,
-  PresetReact,
-  PresetModuleFederationApp,
 };
