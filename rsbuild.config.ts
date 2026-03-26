@@ -1,5 +1,4 @@
 import { defineConfig, RsbuildPlugin } from "@rsbuild/core";
-import TerserPlugin from "terser-webpack-plugin";
 
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -15,11 +14,6 @@ export default defineConfig({
     headers: {
       "Cross-Origin-Opener-Policy": "same-origin",
       "Cross-Origin-Embedder-Policy": "require-corp",
-    },
-  },
-  tools: {
-    bundlerChain(chain, { CHAIN_ID }) {
-      chain.optimization.minimizer(CHAIN_ID.MINIMIZER.JS).use(TerserPlugin);
     },
   },
 });
