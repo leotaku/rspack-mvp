@@ -8,7 +8,7 @@ import { promisify } from "node:util";
 export default defineConfig({
   plugins: [WasmGzipPlugin()],
   html: {
-    title: "Rspack Playground",
+    title: "Rspack MVP",
   },
   server: {
     headers: {
