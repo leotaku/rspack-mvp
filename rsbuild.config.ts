@@ -1,12 +1,7 @@
-import { defineConfig, RsbuildPlugin } from "@rsbuild/core";
-
-import fs from "node:fs/promises";
-import path from "node:path";
-import zlib from "node:zlib";
-import { promisify } from "node:util";
+import { defineConfig } from "@rsbuild/core";
 
 export default defineConfig({
-  plugins: [WasmGzipPlugin()],
+  plugins: [],
   html: {
     title: "Rspack MVP",
   },
@@ -17,29 +12,3 @@ export default defineConfig({
     },
   },
 });
-
-function WasmGzipPlugin(): RsbuildPlugin {
-  const gzip = promisify(zlib.gzip);
-
-  return {
-    name: "wasm-gzip",
-    setup(api) {
-      api.onAfterBuild(async () => {
-        if (process.env.NODE_ENV !== "production") {
-          return;
-        }
-        const { distPath } = api.context;
-        const files = await fs.readdir(distPath, { recursive: true });
-        for (const file of files) {
-          if (file.endsWith(".wasm")) {
-            const filePath = path.join(distPath, file);
-            const content = await fs.readFile(filePath);
-            const gzipped = await gzip(content);
-            await fs.writeFile(filePath, gzipped);
-            console.log(`[wasm-gzip] Compressed: ${file}`);
-          }
-        }
-      });
-    },
-  };
-}
